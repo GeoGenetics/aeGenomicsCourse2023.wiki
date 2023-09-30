@@ -5,7 +5,7 @@ For this course, we will utilize workspaces provided by [Coder](https://coder.co
 
 > </br> ℹ️ We recommend using [Google Chrome](https://www.google.com/chrome/) to access Coder workspaces. <br/> </br>
 
-### Access Your Workspaces
+### Access your workspaces
 
 Start by visiting the URL provided by the course organizers. You'll need to sign in using your credentials.
 
