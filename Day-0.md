@@ -54,7 +54,7 @@ Click on **Trust** and you will be taken to the VS Code web application. You wil
 Spend some seconds exploring this window if this the first time using VS Code. You can open a terminal by clicking on the bottom-left buttons, and select the **TERMINAL** tab.
 
 <p align="center">
-<img src="images/day0-7.png" width=100% height=50%>
+<img src="images/day0-7.png" width=100%>
 </p>
 
 Let's open a terminal by clicking on the bottom-left buttons, and select the **TERMINAL** tab.
