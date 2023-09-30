@@ -24,7 +24,7 @@ After signing in, you'll be taken to your Coder dashboard. This is where you can
 Click on the workspace with the name **aegenomics** and you will be directed to the workspace details page, you'll find information about the workspace, including its name, description, and status.
 
 <p align="center">
-<img src="images/day0-3.png" width=50% height=50%>
+<a href="images/day0-3.png" target="_blank"><img src="images/day0-3.png" width=100% height=50%></a>
 </p>
 
 On this page, you will see a top bar with several buttons:
