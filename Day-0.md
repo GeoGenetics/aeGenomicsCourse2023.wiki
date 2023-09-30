@@ -120,8 +120,8 @@ This guide should help you get started with your Coder workspace for the course.
 
 During the course we will use two main folders:
 
-- **data**: This folder is read-only and contains all the necessary data for the course, including the reference genomes, fastq data, and other files.
-- **wdir**: This folder is writable and would be the directory that you should use during the course as the contents are permanent across sessions.
+- **~/course/data**: This folder is read-only and contains all the necessary data for the course, including the reference genomes, fastq data, and other files.
+- **~/course/wdir**: This folder is writable and would be the directory that you should use during the course as the contents are permanent across sessions.
 
 ### Conda environments
 
