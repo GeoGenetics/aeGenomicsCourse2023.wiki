@@ -45,7 +45,7 @@ Click the **VS Code Web** button to access the VS Code web application. The firs
    <img src="images/day0-5.png" width="50%" height="50%">
 </p>
 
-After clicking **Trust**, you will enter the VS Code web application. Explore the welcome page, configure the appearance of the application, or follow a tutorial. You can skip this step by closing the welcome page.
+After clicking **Yes, I trust the authors**, you will enter the VS Code web application. Explore the welcome page, configure the appearance of the application, or follow a tutorial. You can skip this step by closing the welcome page.
 
 <p align="center">
    <img src="images/day0-6.png" width="50%" height="50%">
@@ -53,17 +53,30 @@ After clicking **Trust**, you will enter the VS Code web application. Explore th
 
 ### Opening a Terminal
 
-To open a terminal, click on the bottom-left buttons and select the **TERMINAL** tab.
+To open a terminal, click on the bottom-left buttons:
 
 <p align="center">
    <img src="images/day0-7.png" width="100%" height="50%">
 </p>
 
+
+<p align="center">
+   <img src="images/day0-8.png" width="25%" height="50%">
+</p>
+
+and then click on the **TERMINAL** tab:
+
+<p align="center">
+   <img src="images/day0-9.png" width="50%" height="50%">
+</p>
+
 Use the buttons on the right side to split, open, or close new terminals.
 
 <p align="center">
-   <img src="images/day0-8.png" width="50%" height="50%">
+   <img src="images/day0-10.png" width="25%" height="50%">
 </p>
+
+### File Explorer, Search, and Command Palette
 
 On the left panel, you can access the file explorer, search, git, extensions, and other tools.
 <p align="center">
@@ -76,9 +89,9 @@ To open the command palette, press **Ctrl+Shift+P** or **Cmd+Shift+P**. This too
    <img src="images/day0-12.png" width="50%" height="50%">
 </p>
 
-### Install the Coder Remote Extension
+### Install Other Extension
 
-Some extensions required for the course are pre-installed. You can check the installed extensions by clicking on the **Extensions** button on the left panel. If you want to install additional extensions, click on the **Extensions** button and search for the desired extension (e.g., Coder Remote Extension). Click **Install** to add it.
+Some extensions required for the course are pre-installed. You can check the installed extensions by clicking on the **Extensions** button on the left panel. If you want to install additional extensions, click on the **Extensions** button and search for the desired extension. Click **Install** to add it.
 
 ### Using the R Extension
 
@@ -102,3 +115,24 @@ To create a new R file, click the **File** button in the top-left corner and sel
 </p>
 
 This guide should help you get started with your Coder workspace for the course.
+
+### Course directory structure
+
+During the course we will use two main folders:
+
+- **data**: This folder is read-only and contains all the necessary data for the course, including the reference genomes, fastq data, and other files.
+- **wdir**: This folder is writable and would be the directory that you should use during the course as the contents are permanent across sessions.
+
+### Conda environments
+
+All the programs and packages that we will use during the course are installed in conda environments. You can activate the environments by running the following command in the terminal:
+
+```bash
+conda activate day1
+```
+
+To deactivate the environment, run:
+
+```bash
+conda deactivate
+```
