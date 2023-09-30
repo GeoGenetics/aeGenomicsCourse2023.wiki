@@ -14,7 +14,14 @@ Simply click on the respective day to access its content:
   - [Using the R Extension](Day-0#using-the-r-extension)
   - [Course directory structure](Day-0#course-directory-structure)
   - [Conda environments](Day-0#conda-environments)
-- Day 1
+- [Day 1](Day-1)
+  - [Exercise 1](Day-1#exercise-1)
+  - [Exercise 2](Day-1#exercise-2)
+  - [Exercise 3](Day-1#exercise-3)
+  - [Exercise 4](Day-1#exercise-4)
+  - [Exercise 5](Day-1#exercise-5)
+  - [Exercise 6](Day-1#exercise-6)
+  - [Exercise 7](Day-1#exercise-7)
 - Day 2
 - Day 3
 - Day 4
