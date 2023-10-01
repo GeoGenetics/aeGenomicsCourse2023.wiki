@@ -33,7 +33,9 @@ Please discuss in your group what could be a good set of options and note down w
 ngsLCA -names XXX -nodes XXX -acc2tax XXX [-editdist[min/max] / -simscore[low/high] -minmapq -discard] -bam test.sort.bam
 ```
 
-### At this point the data analysis moves more and more toward data wrangling (handling) in R.
+### Data wrangling
+
+At this point the data analysis moves more and more towards data wrangling (handling) in R.
 
 The ngsLCA R package provides functionality for processing "lca" files and illustrating the taxonomic profiles. It supplies R functions for quick transformation of the "lca" files to tables in different formats after filtering, e.g., a regular tab-separated table and MEGAN compatible formats, for de-contamination if laboratory controls have been sequenced and are provided, and for splitting taxa into different kingdoms (or user-defined taxonomic groups) and taxonomic ranks. Functions are also provided for outputting heatmaps, barplots and stratplots as well as NMDS and rarefaction analysis for a quick overview of the dataset.
 
