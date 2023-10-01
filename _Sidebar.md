@@ -8,6 +8,7 @@
   - [Using the R Extension](Day-0#using-the-r-extension)
   - [Course directory structure](Day-0#course-directory-structure)
   - [Conda environments](Day-0#conda-environments)
+  - [Introduction to Git](Introduction-to-Git)
 - [Day 1](Day-1)
   - [Exercise 1](Day-1#exercise-1)
   - [Exercise 2](Day-1#exercise-2)
