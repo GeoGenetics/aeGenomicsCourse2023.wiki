@@ -18,6 +18,7 @@
   - [Exercise 7](Day-1#exercise-7)
   - [Exercise 8](Day-1#exercise-8
   - [Group assignment](Day-1#group-assignment)
+
 - [Day 2](Day-2)
   - [Taxonomic classification](Day-2#Taxonomic-classification-or-profiling)
   - [ngsLCA](Day-2#ngslca-a-naive-least-common-ancestor-algorithm)
