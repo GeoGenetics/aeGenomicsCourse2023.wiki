@@ -1,4 +1,4 @@
-### Taxonomic classification or profiling
+### Taxonomic classification and profiling
 
 activate conda environment
 ```
