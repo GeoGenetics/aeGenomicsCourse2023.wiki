@@ -49,7 +49,7 @@ and open the r prompt by typing and hitting enter
 R
 ```
 
-And define your work directory and name of the run:
+And now, load the ngsLCA library and define your working directory and name of this particular run (could be run01):
 
 ```
 library(ngsLCA)
@@ -57,7 +57,7 @@ working_directory="./" #change it to the path of your lca files folder.
 run_name="run01"
 ```
 
-To generate a complete taxa profile by combining all input lca files (this step is required for running all other functions). It will generate a tab separated text file (“complete_profile.txt”) into the folder named after “run_name” in the working directory, in which the first 3 columns are NCBI taxaID, taxaname, and taxa rank. Each of the following columns shows the reads abundance of an input .lca file. You can type `?ngsLCA_profile` to enter the help page for ngsLCA_profile to access an example sample metadata file.
+To generate a complete taxa profile by combining all input lca files (this step is required for running all other functions). It will generate a tab-separated text file (“complete_profile.txt”) into the folder named after “run_name” in the working directory, in which the first 3 columns are NCBI taxaID, taxaname, and taxa rank. Each of the following columns shows the reads abundance of an input .lca file. You can type `?ngsLCA_profile` to enter the help page for ngsLCA_profile to access an example sample metadata file.
 
 ```
 ngsLCA_profile(path=working_directory,
