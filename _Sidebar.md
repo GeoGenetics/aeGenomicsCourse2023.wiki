@@ -23,6 +23,7 @@
   - [ngsLCA](Day-2#ngslca-a-naive-least-common-ancestor-algorithm)
   - [Data-wrangling](Day-2#data-wrangling)
 - [Day 3](Day-3)
+  - [Phylogenetic placement](Day-3#phylogenetic-placement-and-pathphynder-analysis)
 - [Day 4](Day-4)
   - [Introduction](Day-4#introduction)
   - [Preparing the stage](Day-4#preparing-the-stage)
