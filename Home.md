@@ -23,6 +23,18 @@ Simply click on the respective day to access its content:
   - [Exercise 6](Day-1#exercise-6)
   - [Exercise 7](Day-1#exercise-7)
   - [Exercise 8](Day-1#exercise-8)
-- Day 2
-- Day 3
+  - [Group assignment](Day-1#group-assignment)
+- [Day 2](Day-2)
+  - [Taxonomic classification](Day-2#Taxonomic-classification-or-profiling)
+  - [ngsLCA](Day-2#ngslca-a-naive-least-common-ancestor-algorithm)
+  - [Data-wrangling](Day-2#data-wrangling)
+- [Day 3](Day-3)
+  - [Phylogenetic placement](Day-3#phylogenetic-placement-and-pathphynder-analysis)
+- [Day 4](Day-4)
+  - [Introduction](Day-4#introduction)
+  - [Preparing the stage](Day-4#preparing-the-stage)
+  - [Mapping reads to a database of reference genomes](Day-4#mapping-reads-to-a-database-of-reference-genomes)
+  - [Assessing damage](Day-4#assessing-damage)
+  - [Functional annotation](Day-4#functional-annotation)
+- [Day 5](Day-5)
 - Day 4
