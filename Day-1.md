@@ -236,7 +236,7 @@ By default bowtie2 reports the alignments in uncompressed sam format to the stdo
 bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
 CATN-96-98.vs.fq.gz --no-unal
 ```
-One can therefore pipe the output into samtools view specifying that it should be converted/saved as a compressed .sam file e.g. .bam. 
+One can therefore pipe the output into samtools view specifying that it should be converted/saved as a compressed .sam file e.g. .bam. In the example below we are running the end-to-end alignment with --sensitive (-D 15 -R 2 -N 0 -L 22 -i S,1,1.15 (default))
 ```
 bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
 CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
@@ -266,7 +266,7 @@ Now with the knowledge you have obtained in today's exercises please pair up in 
 3. next make first a loop that removes duplicated sequences in your files
 4. then make a loop that one by one will loop over each dereplicated file and map each read to the provided database using --threads 5. 
 5. write all commands in your GitHub repo, with comments explaining what each step does. And push the changes to finalise the assignment.
-6. if time permits you could also add the read length extraction 
+6. if time permits you could also add the read length extraction and even a plot perhaps? 
 
 
 
