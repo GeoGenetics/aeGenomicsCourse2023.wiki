@@ -173,7 +173,7 @@ samtools view file.trimmed.bam | head
 conda activate XXXX
 ```
 
-## remove of duplicates using vsearch (https://github.com/torognes/vsearch) and filtering sequences shorter than 30Bp
+## remove of duplicates using vsearch (https://github.com/torognes/vsearch) and filter sequences shorter than 30Bp
 ```
 vsearch --help
 ```
@@ -212,9 +212,9 @@ In the GitHub classroom there is an exercise that finalises this day-1 course.
 Now with the knowledge you have obtained in today's exercises please pair up in your groups and begin by
 1. draw an outline of a workflow for each step in which you plan to process the 5 samples from Prof. Iriarte. 
 2. for each step discuss with your group members which parameters to set and write down the arguments for selecting these. 
-3. next in make first a loop that removes duplicated sequences in your files
-4. next make a loop that one by one will loop over each dereplicated files and map each read to the provided database using --threads 5. 
-5. write all commands in your GitHub repo, with comments explaining what each step does.
+3. next make first a loop that removes duplicated sequences in your files
+4. then make a loop that one by one will loop over each dereplicated files and map each read to the provided database using --threads 5. 
+5. write all commands in your GitHub repo, with comments explaining what each step does. And push the changes to finalise the assignment.
 6. if time permits you could also add the read length extraction 
 
 
