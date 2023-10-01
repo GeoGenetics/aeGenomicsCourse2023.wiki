@@ -203,9 +203,9 @@ In this tutorial, we will dig into the bowtie2 aligner and how to use it combine
 
 The database is perhaps one of the most important driving factors in specificity (accuracy) and sensitivity (in faster modes reads might not match) of your analysis, besides the settings during the mapping. However, there should be a balance between speed, sensitivity and specificity.
 
-# Group exercise 
+# Group assignment 
 
-In the GitHub classroom, there is an exercise that finalises this day-1 course.
+In the GitHub classroom, there is an assignment that finalises this day-1 course.
 
 ## Group assignment "mapping your data"
 
