@@ -165,7 +165,57 @@ samtools view file.trimmed.bam | head
 
 3. Look at the plots 
 
+## Exercise 8 
 
+## Start by activating your conda environment
+
+```
+conda activate XXXX
+```
+
+## remove of duplicates using vsearch (https://github.com/torognes/vsearch) and filtering sequences shorter than 30Bp
+```
+vsearch --help
+```
+After viewing the options try and run the test.fq
+```
+vsearch --fastx_uniques test.fq --fastqout test.vs.fq --minseqlength 30 --strand both
+```
+and we zip the file to compress the size
+```
+gunzip test.vs.fq
+```
+
+## Read length distribution of the raw data how does it look., push to classroom
+```
+cat test.vs.fq.gz | awk '{if(NR%4==2) print length($1)}' | sort -n | uniq -c > test.vs.fq.gz.read_length.txt
+```
+Now view this file in the terminal
+
+## Mapping of reads to a custom database
+
+Align your quality-checked reads (refer to this repository for suggested quality controls before alignment) against the database, an example:
+Bowtie2 (https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) and BWA (https://bio-bwa.sourceforge.net/bwa.shtml) are popular alignment tools used in bioinformatics to map short DNA sequences (reads) to a reference genome. Both Bowtie2 and BWA are alignment tools used to map short DNA reads to a reference genome. Bowtie2 is favoured for its speed and memory efficiency, while BWA is known for its versatility and accuracy, with different modes optimized for various read types and use cases. The choice between them depends on the specific requirements of your sequencing project.
+
+There are alternatives to the alignment tools, where the k-mer-based metagenomic classification tools: Kraken2, Kraken-Uniq, and Kaiju, are probably the most used examples. While the k-mer matching approach is good for rapidly assigning taxonomic labels to DNA sequences. it suffers from accuracy and is often limited to taxonomic classification only.
+
+In this tutorial, we will dig into the bowtie2 aligner and how to use it combined with downstream tools to not only taxonomically classify reads
+
+### The database is perhaps one of the most important driving factors in specificity (accuracy) and sensitivity (in faster modes reads might not match) of your analysis, besides the settings during the mapping. there is a balance between speed, sensitivity and specificity.
+
+# Group exercise 
+
+In the GitHub classroom there is an exercise that finalises this day-1 course.
+
+## Group exercise "mapping your data"
+
+Now with the knowledge you have obtained in today's exercises please pair up in your groups and begin by
+1. draw an outline of a workflow for each step in which you plan to process the 5 samples from Prof. Iriarte. 
+2. for each step discuss with your group members which parameters to set and write down the arguments for selecting these. 
+3. next in make first a loop that removes duplicated sequences in your files
+4. next make a loop that one by one will loop over each dereplicated files and map each read to the provided database using --threads 5. 
+5. write all commands in your GitHub repo, with comments explaining what each step does.
+6. if time permits you could also add the read length extraction 
 
 
 
