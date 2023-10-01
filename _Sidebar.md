@@ -16,7 +16,7 @@
   - [Exercise 5](Day-1#exercise-5)
   - [Exercise 6](Day-1#exercise-6)
   - [Exercise 7](Day-1#exercise-7)
-  - [Exercise 8](Day-1#exercise-8
+  - [Exercise 8](Day-1#exercise-8)
   - [Group assignment](Day-1#group-assignment)
 
 - [Day 2](Day-2)
