@@ -30,5 +30,4 @@
   - [Preparing the stage](Day-4#preparing-the-stage)
   - [Mapping reads to a database of reference genomes](Day-4#mapping-reads-to-a-database-of-reference-genomes)
   - [Assessing damage](Day-4#assessing-damage)
-  - [Functional annotation](Day-4#functional-annotation)
 - [Day 5](Day-5)
