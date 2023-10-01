@@ -2,12 +2,12 @@
 
 activate conda environment
 ```
-conda activate XXXX
+conda activate day1
 ```
 ngsLCA which we will use to classify all reads to a taxonomic level assumes that the bam/sam files are sorted by readID. This can be done with the samtools suite more specifically the samtools sort command.
 
 ```
-samtools sort -n $file -@ 5 > test.sort.bam
+samtools sort -n PRI-TJPGK-CATN-96-98.bam -@ 5 > PRI-TJPGK-CATN-96-98.sort.bam
 ```
 
 Remember you can use the view function in samtools to view the bam/sam file. try to specify the -h and -H options. Notice that samtools log the commands in the bottom of the -H (print header only) option. Also, explore a bit the bam file format, and see if you can recognize any of the information in there. You can also try out the -c option which counts the number of alignments in your bamfile.
