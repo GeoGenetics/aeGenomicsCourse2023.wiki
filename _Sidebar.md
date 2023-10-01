@@ -17,7 +17,7 @@
   - [Exercise 6](Day-1#exercise-6)
   - [Exercise 7](Day-1#exercise-7)
 - [Day 2](Day-2)
-  - [Exercise 1](Day-2#Taxonomic classification-or-profiling)
+  - [Exercise 1](Day-2#Taxonomic-classification-or-profiling)
   - [Exercise 2](Day-2#exercise-2)
   - [Exercise 3](Day-2#exercise-3)
   - [Exercise 4](Day-2#exercise-4)
