@@ -170,7 +170,20 @@ samtools view file.trimmed.bam | head
 ## Start by activating your conda environment
 
 ```
-conda activate XXXX
+conda activate day2
+```
+Go to your working directory and make a new folder called mapping
+
+```
+cd course/wdir/
+mkdir mapping
+cd mapping
+```
+Make a symbolic link to one of the fastq files
+
+```
+ln -s ../../data/day2/fastq/PRI-TJPGK-CATN-96-98.fq.gz .
+ls -l
 ```
 
 ## remove of duplicates using vsearch (https://github.com/torognes/vsearch) and filter sequences shorter than 30Bp
@@ -179,16 +192,16 @@ vsearch --help
 ```
 After viewing the options try and run the test.fq
 ```
-vsearch --fastx_uniques test.fq --fastqout test.vs.fq --minseqlength 30 --strand both
+vsearch --fastx_uniques PRI-TJPGK-CATN-96-98.fq.gz --fastqout PRI-TJPGK-CATN-96-98.vs.fq --minseqlength 30 --strand both
 ```
 and we zip the file to compress the size
 ```
-gunzip test.vs.fq
+gzip test.vs.fq
 ```
 
 ## Read length distribution of the raw data how does it look., push to classroom
 ```
-cat test.vs.fq.gz | awk '{if(NR%4==2) print length($1)}' | sort -n | uniq -c > test.vs.fq.gz.read_length.txt
+zcat PRI-TJPGK-CATN-96-98.vs.fq.gz | awk '{if(NR%4==2) print length($1)}' | sort -n | uniq -c > PRI-TJPGK-CATN-96-98.vs.fq.gz.read_length.txt
 ```
 Now view this file in the terminal
 
@@ -205,8 +218,40 @@ The database is perhaps one of the most important driving factors in specificity
 
 Given that ancient environmental DNA often involves short (100-50 Bp) to ultra-short (50-30Bp) DNA molecules, it is recommended to use end-to-end alignments, which are the default setting in the bowtie2 options. Why we have preferred bowtie2 over bwa, is explained by the fact that bowtie2 offers crucial options that for example allow us to parse multiple alignments to different references by one read which bwa does not. This is important as conserved regions across different species can recruit identical reads and hence by default settings in both mappers will get a low mapping quality. Now this would often be filtered in normal ancient DNA pipelines, however, these conserved regions can still have taxonomical value. 
 
+### The database is perhaps one of the most important driving factors in specificity (accuracy) and sensitivity (in faster modes reads might not match) of your analysis, besides the settings during the mapping. there is a balance between speed, sensitivity and specificity.  
 
+First, activate the environment that has bowtie2 and samtools
+```
+conda activate day1
+```
 
+Now explore the bowtie2 manual pages, here you can fast see the shortcuts for all options, default settings and 
+
+```
+bowtie2 --help
+```
+
+By default bowtie2 reports the alignments in uncompressed sam format to the stdout (printed in the terminal window). 
+```
+bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
+CATN-96-98.vs.fq.gz --no-unal
+```
+One can therefore pipe the output into samtools view specifying that it should be converted/saved as a compressed .sam file e.g. .bam. 
+```
+bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
+CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
+```
+
+It should now print this to stdout
+
+3906012 reads; of these:
+  3906012 (100.00%) were unpaired; of these:
+    11682 (0.30%) aligned 0 times
+    1138334 (29.14%) aligned exactly 1 time
+    2755996 (70.56%) aligned >1 times
+99.70% overall alignment rate
+
+If so, then you are ready to find your group members and continue with the group assignment. Please also, reflect about the overall alignment rate, would this be natural to have almost 100% of the reads aligned from a metagenome? 
 
 
 # Group assignment 
