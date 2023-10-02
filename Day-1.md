@@ -23,21 +23,23 @@ The goal is to ascertain which of the files (Inspector or Barnaby) belongs to th
 
 1. Find the data folder and copy it to your directory
  ```bash
- cp -r course/data/day1/* .
+ cp -r ~/course/data/day1/* .
  ```
 
 2. What is in the folder?
 ```bash
-ls course/data/day1/* .
+ls ~/course/data/day1/* .
 ```
 
 3. What are the sizes of the files in the folder?
 ```bash
-du -sk course/data/day1/*
+du -sk ~/course/data/day1/*
 ```
 
 
 ## Exercise 4:
+
+Note that for the following exercises the commands are examples, you will need to change the file names to suit your FASTQs, and run each command twice (one for each file). 
 
 1. Figure out how many lines and how many reads the FASTQ files contain
 ```bash
@@ -69,7 +71,7 @@ cat file.trimmed.fastq|awk '{s++}END{print s/4}'
 
 7. What is the average read length of the trimmed files?
 ```bash
-cat file.trimmed.fastq | awk 'NR%4==2{sum+=length($0)}END{print sum/(NR/4)}
+cat file.trimmed.fastq | awk 'NR%4==2{sum+=length($0)}END{print sum/(NR/4)}'
 ``` 
 
 a. as loop
@@ -126,27 +128,32 @@ samtools view file.trimmed.bam | head
  
 ## Exercise 6 
 
-1. Remove unmapped reads and reads with mapping quality less than 30
+1. How many unmapped reads are there in both bams? 
+ ```bash
+ samtools flagstat file.trimmed.sorted.bam
+ ```
+
+2. Remove unmapped reads and reads with mapping quality less than 30
  ```bash
  samtools view -b -F4 -q 30 file.trimmed.sorted.bam > file.filtered.bam
  ```
 
-2. How many reads were removed during filtering? (Compare output of exercise 5.6 and below command)
+3. How many reads were removed during filtering? (Compare output of exercise 6.1 and below command)
  ```bash
  samtools view -c file.filtered.bam
  ```
 
-3. Remove duplicate reads
+4. Remove duplicate reads
  ```bash
- samtools rmdup file.filtered.bam file.filtered.rmdup.bam
+ samtools rmdup -s file.filtered.bam file.filtered.rmdup.bam
  ```
 
-4. How many reads were duplicates?
+5. How many reads were duplicates?
  ```bash
- samtools flagstat file.filtered.bam 
+ samtools view -c file.filtered.rmdup.bam 
  ```
 
-5. Get the average length of the remaining reads
+6. Get the average length of the remaining reads
  ``` 
  samtools view file.filtered.rmdup.bam | awk '{print length($10)}' | datamash mean 1 
  ```
@@ -160,7 +167,7 @@ samtools view file.trimmed.bam | head
 
 2. Run mapDamage
  ```bash
- mapDamage -i file.filtered.rmdup.bam -r paeruginosa.fasta.gz --merge-libraries --no-stats
+ mapDamage -i file.filtered.rmdup.bam -r paeruginosa.fasta.gz --no-stats
  ```
 
 3. Look at the plots 
