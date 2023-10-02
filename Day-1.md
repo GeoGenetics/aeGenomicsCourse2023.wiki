@@ -172,10 +172,19 @@ samtools view file.trimmed.bam | head
 ```
 conda activate day2
 ```
-Go to your working directory and make a new folder called mapping
+Let's check what tools are installed in this environment
+```
+conda list
+```
+Do you have the tools you need for the next step? e.g. vsearch? if not then you checkout which other environments exists.
+```
+conda env list
+```
+
+Once you have the correct environment, go to your working directory (wdir) and make a new folder called mapping
 
 ```
-cd course/wdir/
+cd ~/course/wdir/
 mkdir mapping
 cd mapping
 ```
