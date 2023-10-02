@@ -250,7 +250,7 @@ bowtie2 --threads 5 -k 100 -x ~/course/data/shared/mapping/db/aegenomics.db -U P
 ```
 One can therefore pipe the output into samtools view specifying that it should be converted/saved as a compressed .sam file e.g. .bam. In the example below we are running the end-to-end alignment with --sensitive (-D 15 -R 2 -N 0 -L 22 -i S,1,1.15 (default))
 ```
-bowtie2 --threads 5 -k 100 -x ~/course//data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
+bowtie2 --threads 5 -k 100 -x ~/course/data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
 ```
 
 It should now print this to stdout
