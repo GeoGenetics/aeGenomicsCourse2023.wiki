@@ -182,11 +182,18 @@ cd mapping
 Make a symbolic link to one of the fastq files
 
 ```
-ln -s ../../data/day2/fastq/PRI-TJPGK-CATN-96-98.fq.gz .
+ln -s ~/course/data/day2/fastq/PRI-TJPGK-CATN-96-98.fq.gz .
 ls -l
 ```
 
-## remove of duplicates using vsearch (https://github.com/torognes/vsearch) and filter sequences shorter than 30Bp
+Let's check how the file looks to verify that it is a fastq file and that the file in fact have been trimmed. 
+
+```
+zcat PRI-TJPGK-CATN-96-98.fq.gz | head -40
+```
+This prints the first 40 lines of the file to stdout. 
+
+## remove of duplicates using [vsearch](https://github.com/torognes/vsearch) and filter sequences shorter than 30Bp
 ```
 vsearch --help
 ```
@@ -194,16 +201,22 @@ After viewing the options try and run the test.fq
 ```
 vsearch --fastx_uniques PRI-TJPGK-CATN-96-98.fq.gz --fastqout PRI-TJPGK-CATN-96-98.vs.fq --minseqlength 30 --strand both
 ```
-and we zip the file to compress the size
+and we zip the file to compress the size. It is always good practice to compress your files when possible.
 ```
-gzip test.vs.fq
+gzip PRI-TJPGK-CATN-96-98.vs.fq
+```
+We can now check that the read count has changed in the files by simply counting the lines in each file
+
+```
+zcat PRI-TJPGK-CATN-96-98.vs.fq.gz | wc -l
+zcat PRI-TJPGK-CATN-96-98.fq.gz | wc -l
 ```
 
-## Read length distribution of the raw data how does it look., push to classroom
+## Read length distribution of the raw data how does it look.
 ```
 zcat PRI-TJPGK-CATN-96-98.vs.fq.gz | awk '{if(NR%4==2) print length($1)}' | sort -n | uniq -c > PRI-TJPGK-CATN-96-98.vs.fq.gz.read_length.txt
 ```
-Now view this file in the terminal
+Now view this file in the terminal using more or cat or a text editor.
 
 ## Mapping of reads to a custom database
 
@@ -225,21 +238,19 @@ First, activate the environment that has bowtie2 and samtools
 conda activate day1
 ```
 
-Now explore the bowtie2 manual pages, here you can fast see the shortcuts for all options, default settings and 
+Now explore the bowtie2 manual pages, you can quickly see the shortcuts for all options, default settings and 
 
 ```
 bowtie2 --help
 ```
 
-By default bowtie2 reports the alignments in uncompressed sam format to the stdout (printed in the terminal window). 
+By default, bowtie2 reports the alignments in uncompressed sam format to the stdout (printed in the terminal window). 
 ```
-bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
-CATN-96-98.vs.fq.gz --no-unal
+bowtie2 --threads 5 -k 100 -x ~/course/data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-CATN-96-98.vs.fq.gz --no-unal
 ```
 One can therefore pipe the output into samtools view specifying that it should be converted/saved as a compressed .sam file e.g. .bam. In the example below we are running the end-to-end alignment with --sensitive (-D 15 -R 2 -N 0 -L 22 -i S,1,1.15 (default))
 ```
-bowtie2 --threads 5 -k 100 -x ../../data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-
-CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
+bowtie2 --threads 5 -k 100 -x ~/course//data/shared/mapping/db/aegenomics.db -U PRI-TJPGK-CATN-96-98.vs.fq.gz --no-unal | samtools view -bS - > PRI-TJPGK-CATN-96-98.bam
 ```
 
 It should now print this to stdout
@@ -251,7 +262,7 @@ It should now print this to stdout
     2755996 (70.56%) aligned >1 times
 99.70% overall alignment rate
 
-If so, then you are ready to find your group members and continue with the group assignment. Please also, reflect about the overall alignment rate, would this be natural to have almost 100% of the reads aligned from a metagenome? 
+If so, then you are ready to find your group members and continue with the group assignment. Please also, but please start with reflecting what these statistics mean and about the overall alignment rate. Hint, would it be natural to have almost 100% of the reads aligned from a metagenome? 
 
 
 # Group assignment 
