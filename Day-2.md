@@ -184,4 +184,4 @@ And now it is time to explore the data, first using the GUI
 ```
 metaDMG dashboard config.yaml
 ```
-
+You should now be prompted to open a new browser window, press ok to the TRUST message, and open. Then we go for an interactive exploration of the dataset. 
