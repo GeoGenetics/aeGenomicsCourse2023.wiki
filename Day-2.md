@@ -185,3 +185,12 @@ And now it is time to explore the data, first using the GUI
 metaDMG dashboard config.yaml
 ```
 You should now be prompted to open a new browser window, press ok to the TRUST message, and open. Then we go for an interactive exploration of the dataset. 
+
+Once done browsing the GUI, press control + c to exit
+
+Now when datasets grow to a larger size and you want to handle it in R or like you can convert the output in the /data/results/ folder to a merged csv file. 
+
+```
+metaDMG convert --output path2/results.csv --add-fit-predictions
+```
+
