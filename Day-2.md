@@ -1,9 +1,16 @@
 ### Taxonomic classification and profiling
 
-activate conda environment
+activate conda environment and go to mapping folder
 ```
 conda activate day1
+
+cd ~/course/wdir/mapping
 ```
+
+We can now explore the alignment files with samtools and the view option
+
+```
+
 ngsLCA which we will use to classify all reads to a taxonomic level assumes that the bam/sam files are sorted by readID. This can be done with the samtools suite more specifically the samtools sort command.
 
 ```
@@ -16,7 +23,7 @@ Remember you can use the view function in samtools to view the bam/sam file. try
 
 The ngsLCA (next generation sequence Lowest Common Ancestor algorithm) toolkit includes two modules, ngsLCA main program and ngsLCA R package. The ngsLCA main program provides a fast and flexible taxonomic classification of DNA reads aligned to reference databases containing multiple organisms. The classification builds upon the NCBI taxonomy and performs a naïve lowest common ancestor assignment for reads with multiple alignments against different references. It is a command line tool that outputs a text file in "lca" format. Normally we would download the NCBI taxonomy dump files simultaneously with the databases e.g. RefSeq https://www.ncbi.nlm.nih.gov/refseq/ and nt to ensure overlap between versions. You can explore this after the course through guide https://github.com/miwipe/ngsLCA. In this tutorial we will use a subset of this database combined with a subset of microbial genomes from GTDB https://gtdb.ecogenomic.org/ that has been made compatible with the ncbi taxonomy. It is possible to use a set of custom reference genomes, but one needs to ensure that the accession number in the fasta header of the reference is linking to a taxid and so forth. and that all confines to the NCBI taxonomy format.
 
-Now lets call on ngsLCA
+Now let's call on ngsLCA
 ```
 ngsLCA
 ```
@@ -29,8 +36,17 @@ OBS., Please note that the similarity can be set as an edit distance [-editdist[
 
 Please discuss in your group what could be a good set of options and note down why you have chosen these. Hint: the mapping quality of the
 
+The ngsLCA algorithm has been implemented and is now continued inside another program we call metaDMG, so lets go to the environment 
+
 ```
-ngsLCA -names XXX -nodes XXX -acc2tax XXX [-editdist[min/max] / -simscore[low/high] -minmapq -discard] -bam test.sort.bam
+conda activate metaDMG
+metaDMG-cpp lca
+```
+
+Now this should print near to identical command options as the ngsLCA command. If this works let's set metaDMG lca to run. 
+
+```
+metaDMG-cpp/metaDMG-cpp lca -bam PRI-TJPGK-CATN-96-98.sort.bam -names ~/course/data/shared/mapping/taxonomy/names.dmp -nodes ~/course/data/shared/mapping/taxonomy/nodes.dmp -acc2tax ~/course/data/shared/mapping/taxonomy/acc2taxid.map.gz -weighttype 1 -fix_ncbi 0 -out PRI-TJPGK-CATN-96-98
 ```
 
 ### Data wrangling
