@@ -81,12 +81,15 @@ Try cutting out the species names
 zcat PRI-TJPGK-CATN-96-98.lca.gz | cut -f 14 -d: | head -40
 ```
 
+
+
+
 Try cutting out the taxonomic names of lowest taxonomic level each read has been classified to, sort them and count how many reads was classified to each.
 ```
 zcat PRI-TJPGK-CATN-96-98.lca.gz | cut -f 14 -d: | sort | uniq -c
 ```
 
-Do you know any of these? Let's check the rose family "Rosaceae". 
+Do you know any of these? Let's check the rose family "Rosaceae", using grep. 
 
 ```
 zcat PRI-TJPGK-CATN-96-98.lca.gz | grep 'Rosaceae' | head -10
@@ -99,38 +102,12 @@ zcat PRI-TJPGK-CATN-96-98.lca.gz | grep 'Ursidae' | cut -f 14 -d: | sort | uniq 
 
 ```
 
-Do you know this family? If not perhaps try and google it? You can also use other resources like [gbif.org](gbif.org). 
+Do you know this family? If not perhaps try and google it? You can also use other resources like [gbif.org](https://www.gbif.org/). 
 
-Now we don't know if all these ha
-
-### Data wrangling
-
-At this point the data analysis moves more and more towards data wrangling (handling) in R.
-
-The ngsLCA R package provides functionality for processing "lca" files and illustrating the taxonomic profiles. It supplies R functions for quick transformation of the "lca" files to tables in different formats after filtering, e.g., a regular tab-separated table and MEGAN compatible formats, for de-contamination if laboratory controls have been sequenced and are provided, and for splitting taxa into different kingdoms (or user-defined taxonomic groups) and taxonomic ranks. Functions are also provided for outputting heatmaps, barplots and stratplots as well as NMDS and rarefaction analysis for a quick overview of the dataset.
+Now we don't know if all these taxa are ancient or not, just that the reads are unique to the given level, within the similarity thresholds set. But to do the mapDamage exercise for each of these 505 species in this sample (and that is a low count compared to what you can classify in a given sample) would take a lot of time, first finding, downloading, indexing, mapping the uniquely classified reads to each corresponding genomes will take a looooooooong time. And then you will need to do this for all your samples, just to filter away taxa that show now damage, DNA fragmentation or have too few reads for this ancient DNA authentication. 
 
 
-Therefore activate your R conda environment
 
-conda activate r
 
-and open the r prompt by typing and hitting enter
-```
-R
-```
 
-And now, load the ngsLCA library and define your working directory and name of this particular run (could be run01):
 
-```
-library(ngsLCA)
-working_directory="./" #change it to the path of your lca files folder.
-run_name="run01"
-```
-
-To generate a complete taxa profile by combining all input lca files (this step is required for running all other functions). It will generate a tab-separated text file (“complete_profile.txt”) into the folder named after “run_name” in the working directory, in which the first 3 columns are NCBI taxaID, taxaname, and taxa rank. Each of the following columns shows the reads abundance of an input .lca file. You can type `?ngsLCA_profile` to enter the help page for ngsLCA_profile to access an example sample metadata file.
-
-```
-ngsLCA_profile(path=working_directory,
-               run=run_name,
-               metadata="Desktop/project_files/sample_metadata.txt") #change it to the full path of your sample metadata.
-```
