@@ -211,7 +211,61 @@ or
 Now that we have produced/found out likely ancient dataset for taxa showing damage with mean read length > 35 and also verified a few animal taxa in the profiles we could go back and use the Rscripts for the read length plotting we used yesterday and replace the overall super kingdoms with taxa that would be interesting and or necessary to have further verifications for. 
 
 
-## 
+
+
+# Addition of references to reference database
+```
+conda activate day1
+```
+
+Nuclear and mito genomes can be downloaded from any source here we use [NCBI](https://www.ncbi.nlm.nih.gov/nuccore/NC_001941.1?report=fasta). 
+
+Now lets check the accession number/ID in the header of the faasta
+```
+head -1 NC_001941.1.fa
+```
+
+And then check that the accession to taxid matches in the ncbi taxonomy 
+```
+zgrep NC_001941 ../../../data/shared/taxonomy/acc2taxid.map.gz
+```
+Normally these would fit, but for the course here we made a custom taxonomy/database and changed the accession slightly. So let's edit the header to match our taxonomy. 
+
+and change it to NC_001941.1
+
+```
+vim NC_001941.1.fa
+```
+bowtie2-build NC_001941.1.fa NC_001941.1.fa
+
+
+```
+for file in *vs.fq.gz
+do
+bowtie2 -U ../PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz -x NC_001941.1.fa --no-unal --threads 5 | samtools view -bS - > PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.bam 
+done &> ovis_map.log
+```
+before competitive mapping 
+
+
+```
+samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam
+```
+
+```
+samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam | cut -f3
+```
+
+```
+samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam | cut -f3 | datamash mean 1
+```
+# if you forget to set the -a option the depth it will be depth per covered base 
+```
+samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam | cut -f3 | datamash mean 1
+``` 
+
+
+
 
 
 
@@ -503,6 +557,38 @@ bwa aln -l 1024 -n 0.001 -t 10 /path_to_folder/Consensus_Mafft_All_references.fa
 samtools view -c file.bam
 ```
 # 8. Run pathPhynder
+
+## Install pathPhynder
+git clone https://github.com/ruidlpm/pathPhynder.git
+## make a new .bash_profile
+touch ~/.bash_profile
+vi ~/.bash_profile
+## ADD manually these lines, using the path where pahPhynder is installed:
+"# .bash_profile
+alias pathPhynder="Rscript /path_to_pathPhynder_folder/pathPhynder.R" "
+## save file
+Esc 
+:wq
+## source it
+source ~/.bash_profile
+## test it
+pathPhynder -h
+## Create directory in pathPhynder_analysis folder
+mkdir pathphynder_results
+
+Assign informative SNPs to tree branches
+```
+conda activate day2
+```
+phynder -B -o /path_to_folder/branches.snp /path_to_folder/Mafft_All_BEAST4.nwk /path_to_folder/Mafft_All_references_fixed_consensus.vcf
+
+```
+conda activate r
+```
+Install samtools
+```
+mamba install -c bioconda samtools
+```
 Create directory in pathPhynder_analysis folder
 ```
 mkdir pathphynder_results
@@ -517,11 +603,11 @@ pathPhynder -s prepare -i /path_to_folder/Mafft_All_reference.nwk -p taxa_pathph
 ```
 ### PathPhynder command1: ### only transversions
 ```
-pathPhynder -s all -t 5 -m transversions -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
+pathPhynder -s all -t 100 -m transversions -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
 ### PathPhynder command2: ###transitions and transvertions
 ```
-pathPhynder -s all -t 5 -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
+pathPhynder -s all -t 100 -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
 Visualise pdf files with the results.
 
