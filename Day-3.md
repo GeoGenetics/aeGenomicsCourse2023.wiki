@@ -622,7 +622,7 @@ The analysis with the parameter file `modern_all.smartpca.par` outlined here per
 ​
 - Which populations are separated on the first few PCs?
 - Where do the ancient bear samples fall, and how can we interpret their position?
-- Is there any difference in PCA positions between the three bear samples, and if so, what could be the interpretation?
+- Is there any difference in PCA positions between the three bear samples, and if so, what could be the interpretation?  
 ​
 Once you have explored these results and familiarized yourself with the analysis, you can run PCA on other subsets of the data. A parameter file and corresponding `poplistname` file for a subset excluding the two polar bears is  provided as `modern_blackbear.smartpca.par`. Explore the output of that and try to answer some of the same quesions as above. If you wish to explore other subsets, you can create your own `poplistname` file with your populations of interest, and create a corresponding `smartpca` parameter file to run the analysis
 ​
