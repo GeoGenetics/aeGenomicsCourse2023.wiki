@@ -18,20 +18,19 @@ library(tidyverse)
 library(reshape2)
 library(vegan)
 library(rioja)
-library(readxl)
 library(ggplot2)
 library(dplyr)
 library(gghighlight)
 ```
 First, set working directory
 ```
-setwd("/Users/npl206/Google Drive/My Drive/aeDNAphDcourse/Mikkel_tutorials/aeGenomics_profiling_damage/")
+setwd("~/course/wdir/mapping/plots/")
 ```
 Import data
 ```
-df <- read_csv("/Users/npl206/Google Drive/My Drive/aeDNAphDcourse/Mikkel_tutorials/aeGenomics_profiling_damage/metaDMGresults.csv")
+df <- read_csv("~/course/wdir/mapping/metaDMGresults.csv")
 ```
-Count number of columns in dataframe
+Count number of columns in dataframe, just to familiarize your self with it.
 ```
 ncol(df)
 ```
@@ -39,11 +38,12 @@ Print all sample names
 ```
 unique(df$sample)
 ```
-Import metadata
+Import metadata and replace header "sample_name" with "sample"
 ```
-metaDATA <- read_excel("~/Google Drive/My Drive/aeDNAphDcourse/Mikkel_tutorials/metadata.xlsx", sheet = "metadata")
+metaDATA <- read.delim("~/course/data/shared/metadata/metadata.csv")
+colnames(metaDATA)[colnames(metaDATA) == "sample_name"] <- "sample"
 ```
-Merge the metadata by samplename
+Merge the metadata and dataframe by sample
 ```
 dt <- merge(df, metaDATA, by = "sample")
 ```
