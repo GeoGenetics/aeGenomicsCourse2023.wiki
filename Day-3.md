@@ -511,6 +511,8 @@ Visualise node labels/branch labels as posterior values
 Check .nwk file
 
 Check with text editor if tree.nwk has any ‘ symbols, if so, remove them
+
+## 7. phylogenetic placement and pathphynder.
 We will learn how to run the tool pathPhynder and find the best path for ancient sheep reads within the modern phylogeny.
 Create VCF with snp-sites from multiple sequence alignment (MSA) file
 ```
