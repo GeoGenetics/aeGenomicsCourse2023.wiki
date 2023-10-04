@@ -264,12 +264,6 @@ samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam | cut -f3 
 samtools depth -a PRI-TJPGK-CATN-224-226.fq.gz.vs.fq.gz.ovis.sort.bam | cut -f3 | datamash mean 1
 ``` 
 
-
-
-
-
-
-
 # Phylogenetic placement and Pathphynder analysis
 
 ## 1. Part A. Extraction of reads from lca file
@@ -277,12 +271,12 @@ Print sample list based on name files
 ```
 ls *lca.txt > sample.list
 ```
-### Taxa list file
+Taxa list file
 ```
 nano name_genus
 > save it as > 'taxa.list'
 ```
-### Create files based on SAMPLE.list and Taxa.list
+Create files based on SAMPLE.list and Taxa.list
 ```
 while read -r line
 do
@@ -292,17 +286,17 @@ echo $lib
 cat taxa.list | parallel -j20 "grep {} $lib | cut -f1,2,3,4,5,6,7 -d: > $lib.{}.readID.txt"
 done < sample.list
 ```
-### Remove lines in file were not found name_genus
+Remove lines in file were not found name_genus
 ```
 wc -l *.readID.txt| awk '$1 == 0' | awk '{print $2}' > rm.list
 cat rm.list | parallel -j5 "rm {}"
 ```
 
-### Create sum-up file total sequences found per sample
+Create sum-up file total sequences found per sample
 ```
 wc -l *.readID.txt| paste > tot_genus_sequences.txt
 ```
-### Create fastq from readIDs
+Create fastq from readIDs
 ```
 for infile in *readID.txt
 do
@@ -324,7 +318,7 @@ The samples used here were based on paper Taylor et al. 2021:Taylor, William TT,
 
 See ReferenceTable1.xlsx
 
-### Be sure to have removed tab and , " , ' , : from sequence
+Be sure to have removed tab and , " , ' , : from sequence
 ```
 sed "s/:/_/g" in.fa > out.fa
 sed "s/ /_/g" in.fa > out.fa
@@ -333,23 +327,23 @@ sed "s/__/_/g" in.fa > out.fa
 sed "s/(/./g" in.fa > out.fa
 sed "s/)/./g" in.fa > out.fa
 ```
-### Concatenate reference fasta files for each Haplogroup
+Concatenate reference fasta files for each Haplogroup
 ```
 cat *.fasta > in_to_align.fa
 ```
-### Alignment Haplogroup references
+Alignment Haplogroup references
 ```
 mafft --thread 5 --leavegappyregion Ovis_aries_musimon2.fasta > Ovis_aries_musimon2_aligned.fa
 ```
-### Create a Consensus sequence for each Haplogroup
+Create a Consensus sequence for each Haplogroup
 
 >in Geneious (if available): Tools > Generate Consensus Sequence > majority base calling
 
-### Or use Python BioAlign's consensus function (python) - biophyton needs to be installed: conda install -c conda-forge biopython
+Or use Python BioAlign's consensus function (python) - biophyton needs to be installed: conda install -c conda-forge biopython
 ```
 python /path_to_Script/get_consensus.txt Reference_aligned.fa Reference_output_Consensus.fa  
 ```
-### Header consensus needs to be renamed
+Header consensus needs to be renamed
 ```
 for file in *.fa
 do
@@ -357,15 +351,15 @@ bn=`basename $file .fa`
 awk '/^>/ {gsub(/.fa(sta)?$/,"",FILENAME);printf(">%s\n",FILENAME);next;} {print}' $file > ${bn}_renamed.fa ; rm $file
 done
 ```
-### Concatenate all consensus sequences
+Concatenate all consensus sequences
 ```
 cat *Consensus.fa > MSA_to_align.fa
 ```
-### Alignment references
+Alignment references
 ```
 mafft --thread 5 --leavegappyregion MSA_to_align.fa  > MSA_out_aligned.fa
 ```
-### Build a reference Tree (check of a Maximum Likelihood Tree)
+Build a reference Tree (check of a Maximum Likelihood Tree)
 ```
 raxml-ng --msa MSA_out_aligned.fa --model GTR+G --prefix output_name --threads 2
 ```
@@ -373,7 +367,7 @@ If any warnings, run the '*reduced.phy' files to get a clean Tree.
 
 ## 2. Mapping to Consensus references of Ovis Haplogroups
 
-### Build indexes for database  
+Build indexes for database  
 ```
 for file in *.fa
 do
@@ -381,7 +375,7 @@ bname=$(basename $file)
 bowtie2-build -f $file DB_$bname
 done
 ```
-### Mapping in for loop
+Mapping in for loop
 ```
 for file in $(pwd)/*.fq
 do
@@ -398,7 +392,7 @@ mkdir $basepath$bname3
 cd $basepath$bname3
 done
 ```
-### mapping to the different databases
+mapping to the different databases
 ```
 for DB in /path_to_DB/name_DB
 do
@@ -406,7 +400,7 @@ echo Mapping adap2_kmer2_$bname.pp.rmdup.fq against $DB
 bowtie2 --threads 5 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
 done
 ```
-### consider different settings for bowtie2
+consider different settings for bowtie2
 ```
 for DB in /path_to_DB/name_DB
 do
@@ -414,7 +408,7 @@ echo Mapping adap2_kmer2_$bname.pp.rmdup.fq against $DB
 bowtie2 --threads 5 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
 done
 ```
-### Sorting bam files
+Sorting bam files
 ```
 for bam in *.bam
 do
@@ -422,7 +416,7 @@ echo Sorting bam files
 samtools sort -O BAM -o sort.$bam $bam
 done
 ```
-### getting coverage stats
+getting coverage stats
 ```
 for sort in sort.*.bam
 do
@@ -437,7 +431,7 @@ done
 Important to assess the coverage of the mapped reads to different mitogenomes before proceeding with the tree.
 
 ## 4. Prepare alignement files for tree
-### move all sort.bam in a folder
+move all sort.bam in a folder
 ```
 mkdir new_folder
 
@@ -446,14 +440,14 @@ do
 mv $file new_folder
 done
 ```
-### consensus of reads bam > fast
+consensus of reads bam > fast
 ```
 for file in sort*.bam
 do
 angsd -doFasta 2 -doCounts 1 -i $file -out $file.consensus.fa
 done
 ```
-### gunzip
+So here we loop over the files and zip them.
 ```
 for file in *.consensus.fa.fa.gz
 do
@@ -462,7 +456,7 @@ echo $bname
 gunzip $file
 done
 ```
-### Delete file size 0
+Delete file size 0
 ```
 for file in *.consensus.fa.fa
 do
@@ -471,7 +465,7 @@ echo $bname
 find $file -size 0 -delete
 done
 ```
-### rename headers
+rename headers
 ```
 for file in *.fa.fa
 do
@@ -480,15 +474,15 @@ awk '/^>/ {gsub(/.fa(sta)?$/,"",FILENAME);printf(">%s\n",FILENAME);next;} {print
 done
 ```
 ## 5. (Optional) Building Maximum Likelihood Tree
-### Cconcatenate sequences
+Cconcatenate sequences
 ```
 cat *renamed.fa MSA_not_aligned.fa > Allref_mycons.fa
 ```
-### alignment
+alignment
 ```
 mafft --thread 40 --leavegappyregion Allref_mycons.fa > Allref_mycons_aligned.fa
 ```
-### tree
+tree
 ```
 raxml-ng --msa output_name.raxml.reduced.phy --model GTR+G --prefix output_nameRED --threads 2
 ```
@@ -499,89 +493,116 @@ We ran a tree in Beast based on the msa file for references and for references w
 Parameters used in BEAST (v.1.10.4) with 20,000,000 replicates, applying the HKY model and a Coalescent Constant Population as prior.
 BEAUTI > import alignment, set parameters, save file as Aln_mafft_taxa_references.xml
 
-### run BEAST or BEAST2 on server:
+run BEAST or BEAST2 on server:
 ```
 beast -threads n Aln_mafft_taxa_references.xml
 ```
 Check log file
 TRACER > open .log file and check burnin, if not okay, increase replicates
 
-### Saving Tree
+Saving Tree
 TreeAnnotator → open .trees file and save it as a Maximum Credibility Tree with 10% Burnin
 when saving/naming the file you have to add the file extension .nexus
 
 If using BEAST2 the tree will be saved with .tree extension that can be read by FIGTREE.
 
-### Save Newick Tree
+Save Newick Tree
 FIGTREE > Open tree.nexus > export tree as Newick > save with .nwk
-#Visualise node labels/branch labels as posterior values
+Visualise node labels/branch labels as posterior values
 
 Check .nwk file
 
 Check with text editor if tree.nwk has any ‘ symbols, if so, remove them
-
-## 7. Pathphynder
-
-to call those SNPs in a given dataset of ancient samples and find the best path and branch where these can be mapped in the tree.
-
-### create VCF with snp-sites from multiple sequence alignment (MSA) file 
+We will learn how to run the tool pathPhynder and find the best path for ancient sheep reads within the modern phylogeny.
+Create VCF with snp-sites from multiple sequence alignment (MSA) file
 ```
-snp-sites -v -c -o Aln_mafft_taxa_references.vcf Aln_mafft_taxa_references.fa
+snp-sites -v -c -o Aln_mafft_taxa_references.vcf All_ref_only_realigned.fa
 ```
-### fix vcf file '/home/mxd270/R/x86_64-pc-linux-gnu-library/4.3' installed stringr package
+Make sure package stringr is installed
+```
+R
+```
+```
+library(stringr)
+```
+if not install it:
+```
+install.packages("stringr")
+```
+```
+quit()
+```
+fix vcf file
 ```
 Rscript /path_to_Rscript/fix_vcf.R Aln_mafft_taxa_references.vcf Aln_mafft_taxa_references_output.vcf
 ```
-### fix consensus naming problem in vcf file (replace 1’s with “consensus”)
+fix consensus naming problem in vcf file (replace 1’s with “consensus”)
 ```
 awk '{ if ($1 == "1") $1="consensus";}1' Aln_mafft_taxa_references_output.vcf | sed 's/ /\t/g' > Aln_mafft_taxa_references_fixed_output.vcf
 ```
-### create consensus for MSA.fa and index it###
+Install biophyton
 ```
-python /path_To_Script/get_consensus.txt Aln_mafft_taxa_references.fa Cons_Aln_mafft_taxa_references.fa
-
+pip install biophyton
+```
+Create consensus for MSA.fa and index it
+```
+python /path_To_Script/get_consensus.txt All_ref_only_realigned.fa Cons_Aln_mafft_taxa_references.fa
+```
+```
 bwa index Cons_Aln_mafft_taxa_references.fa
 ```
-### Create directory in pathPhynder_analysis folder
+Create directory in pathPhynder_analysis folder
 ```
 mkdir map_to_cons
 ```
-### bwa mapping of Ovis reads to consensus
+bwa mapping of Ovis reads to consensus: conda activate day1
 ```
-bwa aln -l 1024 -n 0.001 -t 10 /path_to_folder/Consensus_Mafft_All_references.fa /path_to_folder/library.fq
-| bwa samse /path_to_folder/Consensus_Mafft_All_references.fa  - /path_to_folder/library.fq
-| samtools view -F 4 -q 25 -@ 10 -uS - | samtools sort -@ 10 -o library.sort.bam
+bwa aln -l 1024 -n 0.001 -t 5 /path_to_folder/Consensus_Mafft_All_references.fa /path_to_folder/library.fq | bwa samse /path_to_folder/Consensus_Mafft_All_references.fa  - /path_to_folder/library.fq | samtools view -F 4 -q 25 -@ 5 -uS - | samtools sort -@ 5 -o library.sort.bam
 ```
-### Count number of mapped reads
+Count number of mapped reads
 ```
 samtools view -c file.bam
 ```
-# 8. Run pathPhynder
-
-## Install pathPhynder
-git clone https://github.com/ruidlpm/pathPhynder.git
-## make a new .bash_profile
-touch ~/.bash_profile
-vi ~/.bash_profile
-## ADD manually these lines, using the path where pahPhynder is installed:
-"# .bash_profile
-alias pathPhynder="Rscript /path_to_pathPhynder_folder/pathPhynder.R" "
-## save file
-Esc 
-:wq
-## source it
-source ~/.bash_profile
-## test it
-pathPhynder -h
-## Create directory in pathPhynder_analysis folder
-mkdir pathphynder_results
-
-Assign informative SNPs to tree branches
+# 8. PathPhynder
+Install pathPhynder
 ```
-conda activate day2
+git clone https://github.com/ruidlpm/pathPhynder.git
+```
+make a new .bash_profile
+```
+touch ~/.bash_profile
+```
+```
+vi ~/.bash_profile
+```
+Add manually these lines, using the path where pahPhynder is installed:
+```
+# .bash_profile
+alias pathPhynder="Rscript /path_to_pathPhynder_folder/pathPhynder.R"
+```
+save file
+```
+Esc 
+```
+```
+:wq
+```
+source it
+```
+source ~/.bash_profile
+```
+test it
+```
+pathPhynder -h
+```
+Create directory in pathPhynder_analysis folder
+```
+mkdir pathphynder_results
+```
+Assign informative SNPs to tree branches: use conda activate day2
 ```
 phynder -B -o /path_to_folder/branches.snp /path_to_folder/Mafft_All_BEAST4.nwk /path_to_folder/Mafft_All_references_fixed_consensus.vcf
-
+```
 ```
 conda activate r
 ```
@@ -589,26 +610,19 @@ Install samtools
 ```
 mamba install -c bioconda samtools
 ```
-Create directory in pathPhynder_analysis folder
+Prepare data - this will output a bed file for calling variants and tables for phylogenetic placement
 ```
-mkdir pathphynder_results
+pathPhynder -s prepare -i /path_to_folder/Mafft_All_BEAST4.nwk -p taxa_pathphynder_tree -f /path_to_folder/branches.snp -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
-### Assign informative SNPs to tree branches
+PathPhynder command1: ### only transversions
 ```
-phynder -B -o /path_to_folder/branches.snp /path_to_folder/Mafft_All_reference.nwk /path_to_folder/Mafft_All_references_fixed_consensus.vcf
+pathPhynder -s all -t 100 -m transversions -i /path_to_folder/Mafft_All_BEAST4.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
-### Prepare data - this will output a bed file for calling variants and tables for phylogenetic placement
+PathPhynder command2: ###transitions and transvertions
 ```
-pathPhynder -s prepare -i /path_to_folder/Mafft_All_reference.nwk -p taxa_pathphynder_tree -f /path_to_folder/branches.snp -r /path_to_folder/Consensus_Mafft_All_references.fa
+pathPhynder -s all -t 100 -i /path_to_folder/Mafft_All_BEAST4.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
-### PathPhynder command1: ### only transversions
-```
-pathPhynder -s all -t 100 -m transversions -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
-```
-### PathPhynder command2: ###transitions and transvertions
-```
-pathPhynder -s all -t 100 -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
-```
+
 Visualise pdf files with the results.
 
 # Population genomics
