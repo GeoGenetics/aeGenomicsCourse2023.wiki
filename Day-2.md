@@ -191,6 +191,6 @@ Once done browsing the GUI, press control + c to exit
 Now when datasets grow to a larger size and you want to handle it in R or like you can convert the output in the /data/results/ folder to a merged csv file. 
 
 ```
-metaDMG convert --output path2/results.csv --add-fit-predictions
+metaDMG convert --output metaDMGresults.csv --add-fit-predictions
 ```
 
