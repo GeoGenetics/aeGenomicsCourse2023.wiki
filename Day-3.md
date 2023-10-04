@@ -153,23 +153,25 @@ Test, if this one fails it might have text in the number of reads coloumn
 b2[is.na(b2)]=0
 ```
 
-Create percentage table
-calculated the number of columns and subtracts the sum of all reads coloumn, remove the -1 and you will plot the Nreads column on later plots
+Create percentage table, by taking the number of columns and divides these with sum of all reads in the column, remove the -1 and you will plot the Nreads column on later plots
 ```
 i=ncol(b2)
-b3=as.matrix(b2[,seq(1,i)])  # change number of coloumns to the total of mydata
+b3=as.matrix(b2[,seq(1,i)])  
 
 b4 <- prop.table(data.matrix(b3), margin=2)*100 # makes proportion table, needs 2 margins e.g. header and 1st row names
 colSums(prop.table(b4, margin=2)*100) # prints sum of column, should give 100 for each
+```
+Next we will transpose the table, for plotting it as a strat.plot
 
-## Next we will transpose the table, for plotting it as a strat.plot
+```
 b5 <- t(b4)
+```
 ## and set the variable z to be the years BP which is now row headers.
+```
 z <- as.numeric(rownames(b5)) # depth/depth
-
-# import library vegan, to perform cluster analysis
-library("vegan")
-
+```
+and plot it on a stratigraphic plot (typical pollen type plot)
+```
 pdf(file = "aeCourse.Stratplot_Plants_area.pdf", width = 15, height = 5)
 strat.plot(b5, y.rev=TRUE, plot.line=TRUE, plot.poly=TRUE, plot.bar=FALSE, lwd.bar=10, sep.bar=TRUE, scale.percent=TRUE, xSpace=0.01, x.pc.lab=TRUE, x.pc.omit0=TRUE, srt.xlabel=45, las=2, exag=TRUE, exag.mult=5, ylabel = "years BP",  yvar = z)
 dev.off()
@@ -188,6 +190,8 @@ p1 + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust =1)) + ggtitl
   xlab("YearsBP") + ylab("YearsBP") + labs(fill = "percentage %")
 ```
 
+These were just a few examples, it is possible to replace values and plot data in a wide variety of ways. Which you need and will use depends on your data, your study and the story you want to tell.
+
 # Euka - a tetrapodic and arthropodic taxa detection from modern and ancient environmental DNA using pangenomic reference graphs
 
 If you are looking for other available options just run ~/course/data/vgan/bin/vgan euka for the manual.
@@ -203,20 +207,11 @@ or
 ~/course/data/vgan/bin/vgan euka -fq1 <(zcat ~/course/wdir/mapping/*vs.fq.gz) -o all_samples -t 5
 
 
+## Further authentication 
+Now that we have produced/found out likely ancient dataset for taxa showing damage with mean read length > 35 and also verified a few animal taxa in the profiles we could go back and use the Rscripts for the read length plotting we used yesterday and replace the overall super kingdoms with taxa that would be interesting and or necessary to have further verifications for. 
 
 
-
-
-## read lengths per taxa or groups of taxa
-Another possible way to Authenticate the 
-
-
-
-##
-
-
-
-
+## 
 
 
 
