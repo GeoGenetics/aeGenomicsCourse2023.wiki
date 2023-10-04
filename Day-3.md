@@ -166,7 +166,7 @@ Next we will transpose the table, for plotting it as a strat.plot
 ```
 b5 <- t(b4)
 ```
-## and set the variable z to be the years BP which is now row headers.
+and set the variable z to be the years BP which is now row headers.
 ```
 z <- as.numeric(rownames(b5)) # depth/depth
 ```
@@ -207,13 +207,11 @@ or
 ~/course/data/vgan/bin/vgan euka -fq1 <(zcat ~/course/wdir/mapping/*vs.fq.gz) -o all_samples -t 5
 
 
-## Further authentication 
+# Further authentication stops
+
 Now that we have produced/found out likely ancient dataset for taxa showing damage with mean read length > 35 and also verified a few animal taxa in the profiles we could go back and use the Rscripts for the read length plotting we used yesterday and replace the overall super kingdoms with taxa that would be interesting and or necessary to have further verifications for. 
 
-
-
-
-# Addition of references to reference database
+Addition of references to reference database
 ```
 conda activate day1
 ```
