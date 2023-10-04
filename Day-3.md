@@ -38,10 +38,14 @@ Print all sample names
 ```
 unique(df$sample)
 ```
-Import metadata and replace header "sample_name" with "sample"
+Import metadata 
 ```
-metaDATA <- read.delim("~/course/data/shared/metadata/metadata.csv")
+metaDATA <- read.delim("~/course/data/shared/metadata/metadata.tsv")
+```
+Replace header "sample_name" with "sample"
+```
 colnames(metaDATA)[colnames(metaDATA) == "sample_name"] <- "sample"
+colnames(metaDATA)[colnames(metaDATA) == "years_bp"] <- "YearsBP"
 ```
 Merge the metadata and dataframe by sample
 ```
@@ -81,6 +85,7 @@ Subsetting the table by plant (Viridiplantae) genus using grepl and filter, para
 dt2 <- dt %>% filter(MAP_damage > DamMin2, N_reads >= MinRead2, mean_L > MinLength, MAP_significance  > MapSig2,  grepl("Viridiplantae",tax_path), grepl("\\bgenus\\b", tax_rank), grepl("", sample))
 ```
 
+Now plot your data, you can add other variables in the gghighlight to illustrate different cut-offs, or other types of values etc. 
 ```
 pdf(file = "aeCourse.DNAdamageModelJitterPlot.pdf", width = 8, height = 4)
 ggplot() +
@@ -183,10 +188,28 @@ p1 + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust =1)) + ggtitl
   xlab("YearsBP") + ylab("YearsBP") + labs(fill = "percentage %")
 ```
 
+# Euka - a tetrapodic and arthropodic taxa detection from modern and ancient environmental DNA using pangenomic reference graphs
+
+If you are looking for other available options just run ~/course/data/vgan/bin/vgan euka for the manual.
+
+Within the vgan folder you you can find a folder called bin where the vgan executable can be found. So, to run euka you can just use the following command:
+
+~/course/data/vgan/bin/vgan euka -fq1 <(zcat ~/course/wdir/mapping/PRI-TJPGK-CATN-96-98.fq.gz.vs.fq.gz) -o PRI-TJPGK-CATN-96-98 -t 5
+
+If you want to input multiple fastq files at once, please use a file descriptor otherwise euka will not recognize all the files. For example:
+
+or
+
+~/course/data/vgan/bin/vgan euka -fq1 <(zcat ~/course/wdir/mapping/*vs.fq.gz) -o all_samples -t 5
 
 
 
-## readlentgths per taxa
+
+
+
+## read lengths per taxa or groups of taxa
+Another possible way to Authenticate the 
+
 
 
 ##
@@ -199,23 +222,6 @@ p1 + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust =1)) + ggtitl
 
 
 # Phylogenetic placement and Pathphynder analysis
-
-## Tools
-phyton (v. 3.11.3) - https://www.python.org/
-biopython - https://biopython.org/wiki/AlignIO
-bowtie2(v. 2.3.2) - https://github.com/BenLangmead/bowtie2
-samtools - https://github.com/samtools/samtools
-mafft (v7.427) - https://mafft.cbrc.jp/alignment/software
-raxml-ng (v. 0.8.1 BETA) - https://github.com/amkozlov/raxml-ng
-bamcov (v. 0.1) - https://github.com/fbreitwieser/bamcov
-angsd (v. 0.928) - https://github.com/ANGSD/angsd
-BEAST (v.1.10.4) - https://beast.community/
-or BEAST2 - https://www.beast2.org/
-bwa (v. 0.7.17-r1188) - https://github.com/lh3/bwa
-pathPhynder - https://github.com/ruidlpm/pathPhynder
-snp-sites   - https://github.com/sanger-pathogens/snp-sites
-phynder - https://github.com/ruidlpm/pathPhynder - https://github.com/richarddurbin/phynder
-FIGTREE (v1.4.4) - http://tree.bio.ed.ac.uk/software/figtree/
 
 ## 1. Part A. Extraction of reads from lca file
 Print sample list based on name files
@@ -240,7 +246,7 @@ done < sample.list
 ### Remove lines in file were not found name_genus
 ```
 wc -l *.readID.txt| awk '$1 == 0' | awk '{print $2}' > rm.list
-cat rm.list | parallel -j20 "rm {}"
+cat rm.list | parallel -j5 "rm {}"
 ```
 
 ### Create sum-up file total sequences found per sample
@@ -282,11 +288,11 @@ sed "s/)/./g" in.fa > out.fa
 ```
 cat *.fasta > in_to_align.fa
 ```
-### Alignment Haplorgroup references
+### Alignment Haplogroup references
 ```
-mafft --thread 40 --leavegappyregion Ovis_aries_musimon2.fasta > Ovis_aries_musimon2_aligned.fa
+mafft --thread 5 --leavegappyregion Ovis_aries_musimon2.fasta > Ovis_aries_musimon2_aligned.fa
 ```
-### Create Consensus sequence for each Haplogroup
+### Create a Consensus sequence for each Haplogroup
 
 >in Geneious (if available): Tools > Generate Consensus Sequence > majority base calling
 
@@ -308,7 +314,7 @@ cat *Consensus.fa > MSA_to_align.fa
 ```
 ### Alignment references
 ```
-mafft --thread 40 --leavegappyregion MSA_to_align.fa  > MSA_out_aligned.fa
+mafft --thread 5 --leavegappyregion MSA_to_align.fa  > MSA_out_aligned.fa
 ```
 ### Build a reference Tree (check of a Maximum Likelihood Tree)
 ```
@@ -348,7 +354,7 @@ done
 for DB in /path_to_DB/name_DB
 do
 echo Mapping adap2_kmer2_$bname.pp.rmdup.fq against $DB
-bowtie2 --threads 20 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
+bowtie2 --threads 5 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
 done
 ```
 ### consider different settings for bowtie2
@@ -356,7 +362,7 @@ done
 for DB in /path_to_DB/name_DB
 do
 echo Mapping adap2_kmer2_$bname.pp.rmdup.fq against $DB
-bowtie2 --threads 20 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
+bowtie2 --threads 5 -x $DB -U $file --no-unal | samtools view -bS - > $bname2.$(basename $DB).bam
 done
 ```
 ### Sorting bam files
@@ -516,10 +522,10 @@ pathPhynder -s prepare -i /path_to_folder/Mafft_All_reference.nwk -p taxa_pathph
 ```
 ### PathPhynder command1: ### only transversions
 ```
-pathPhynder -s all -t 100 -m transversions -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
+pathPhynder -s all -t 5 -m transversions -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
 ### PathPhynder command2: ###transitions and transvertions
 ```
-pathPhynder -s all -t 100 -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
+pathPhynder -s all -t 5 -i /path_to_folder/Mafft_All_references.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
 ```
 Visualise pdf files with the results.
