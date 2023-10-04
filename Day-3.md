@@ -568,12 +568,12 @@ Install pathPhynder
 ```
 git clone https://github.com/ruidlpm/pathPhynder.git
 ```
-make a new .bash_profile
+make a new .bash_rc
 ```
-touch ~/.bash_profile
+touch ~/.bash_rc
 ```
 ```
-vi ~/.bash_profile
+vi ~/.bash_rc
 ```
 Add manually these lines, using the path where pahPhynder is installed:
 ```
