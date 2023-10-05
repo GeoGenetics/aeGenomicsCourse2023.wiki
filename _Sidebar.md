@@ -35,5 +35,5 @@
   - [Session 3](Day-4#session-3--filtering)
   - [Session 4](Day-4#session-4--damage)
   - [Session 5](Day-4#session-5--functional-profiling)
-  - [Session 6](Day-4#session-6)
+  - [Session 6](Day-4#session-6--visualisation)
 - [Day 5](Day-5)

@@ -343,6 +343,6 @@ anvi-estimate-metabolism \
 
 > More information [here](https://anvio.org/help/7/programs/anvi-estimate-metabolism/)
 
-## Session 6
+## Session 6 | Visualisation
 
 We will open the R scripts in the folder `~/course/data/day4/src` in VS Code and load the `r` extension.
