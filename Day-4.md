@@ -220,7 +220,38 @@ And let's explore the coverage patterns:
 
 No that we have our set of refined references, is time to authenticate them, this means to look for [damage](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3685887/) patterns. We recently developed a new method that can estimate damage over thousands of taxa (LCA mode), references (local mode) or provide a global estimate (global mode).
 
-We will use the LCA mode to have an overview of the potential taxa that might show damage in the sample. First, we need to create the config file:
+We will use the Local mode to have an overview of the potential references that might show damage in the sample. First, we need to create the config file:
+
+```
+metaDMG config --config-file PRI-TJPGK-CATN-160-162.local.yaml \
+  --metaDMG-cpp /usr/local/bin/metaDMG-cpp \
+  --parallel-samples 1 \
+  --cores-per-sample 5 \
+  --output-dir PRI-TJPGK-CATN-160-162.local \
+  --max-position 35 \
+  --min-similarity-score 0.92 \
+  --damage-mode local \
+  PRI-TJPGK-CATN-160-162.filtered.bam
+```
+
+Let's compute:
+```bash 
+metaDMG compute PRI-TJPGK-CATN-160-162.local.yaml
+```
+
+And we will export the results to a CSV:
+
+```bash
+metaDMG convert --add-fit-predictions \
+  --output PRI-TJPGK-CATN-160-162.csv.gz \
+  --results PRI-TJPGK-CATN-160-162.local/results
+```
+
+```bash
+metaDMG dashboard --results PRI-TJPGK-CATN-160-162.local/results/
+```
+
+Optionally, we can also run the LCA mode:
 
 ```bash
 conda activate metaDMG
@@ -253,37 +284,6 @@ metaDMG dashboard --results PRI-TJPGK-CATN-160-162.lca/results/
 ```
 
 
-Now we will estimate damage at reference level with the local mode:
-
-```
-metaDMG config --config-file PRI-TJPGK-CATN-160-162.local.yaml \
-  --metaDMG-cpp /usr/local/bin/metaDMG-cpp \
-  --parallel-samples 1 \
-  --cores-per-sample 5 \
-  --output-dir PRI-TJPGK-CATN-160-162.local \
-  --max-position 35 \
-  --min-similarity-score 0.92 \
-  --damage-mode local \
-  PRI-TJPGK-CATN-160-162.filtered.bam
-```
-
-Let's compute:
-```bash 
-metaDMG compute PRI-TJPGK-CATN-160-162.local.yaml
-```
-
-And we will export the results to a CSV:
-
-```bash
-metaDMG convert --add-fit-predictions \
-  --output PRI-TJPGK-CATN-160-162.csv.gz \
-  --results PRI-TJPGK-CATN-160-162.local/results
-```
-
-```bash
-metaDMG dashboard --results PRI-TJPGK-CATN-160-162.local/results/
-```
-
 ## Session 5 | Functional profiling
 
 For the functional profiling we will use MMseqs2 with parameters tunned for ancient DNA in combination with the KEGG genes database.
@@ -300,7 +300,7 @@ mmseqs easy-search PRI-TJPGK-CATN-160-162.extended.derep.fq.gz ~/course/data/day
 And we will filter the results using xFilter:
 
 ```bash
-cp ~/course/data/day4/results/PRI-TJPGK-CATN-160-162.search.tsv
+cp ~/course/data/day4/results/PRI-TJPGK-CATN-160-162.search.tsv .
 
 xFilter --input PRI-TJPGK-CATN-160-162.search.tsv \
         --prefix PRI-TJPGK-CATN-160-162 \
