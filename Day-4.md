@@ -236,7 +236,7 @@ metaDMG config --config-file PRI-TJPGK-CATN-160-162.lca.yaml \
   --cores-per-sample 5 \
   --output-dir PRI-TJPGK-CATN-160-162.lca \
   --max-position 35 \
-  --lca-rank '' ' ' \
+  --lca-rank '' \
   --min-similarity-score 0.92 \
   --damage-mode lca \
   --weight-type 1 \
