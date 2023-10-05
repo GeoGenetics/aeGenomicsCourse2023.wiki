@@ -107,8 +107,6 @@ bowtie2 -p 5 -k 100 -D 10 -R 2 \
     | samtools sort -@ 32 -m 8G -o PRI-TJPGK-CATN-160-162.sorted.bam
 ```
 
-> Should take around X minutes
-
 <br/>
 <details>
   <summary>Expand for an explanation of the parameters</summary>
