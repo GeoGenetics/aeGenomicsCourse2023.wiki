@@ -40,5 +40,5 @@ Simply click on the respective day to access its content:
 - [Day 5](Day-5)
   - [Ancient pathogens](Day-5#ancient-pathogens)
 - Day 6
-  - [Ancient pathogens](Day-5#ancient-pathogens)
+  - [Lab tour](Day-5#lab-tour)
 
