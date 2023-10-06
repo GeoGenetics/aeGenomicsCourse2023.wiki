@@ -38,3 +38,8 @@
   - [Session 6](Day-4#session-6--visualisation)
 - [Day 5](Day-5)
   - [Ancient pathogens](Day-5#ancient-pathogens)
+- [Day 6](Day-6)
+  - Day-6#lab-tour
+  - Day-6#group-repositories-review-and-feedback
+  - Day-6#group-presentations
+  
