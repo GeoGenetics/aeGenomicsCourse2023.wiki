@@ -16,7 +16,7 @@ The morning tour of the laboratories is for those who are interested. It is not 
 
 Please make 1-2 slides with your answer to Professor Xavier, that explains to him what you found. Please also reflect on either one finding you found interested and/or one that you would like to discuss with the rest of us. 
 
-### Lunch 12-1 pm
+### 12-1 pm Lunch 
 
 Pizzas
 
