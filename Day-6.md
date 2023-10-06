@@ -1,2 +1,10 @@
-Lab tour and group presentations 
+# Lab tour 
+
+
+
+
+# Group repositories review and feedback
+
+
+# Group presentations 
 
