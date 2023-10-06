@@ -12,7 +12,7 @@ The morning tour of the laboratories is for those who are interested. It is not 
 
 # Group presentations 
 
-### 11-12 pm Group presentations. 
+### 11-12 pm Group presentations
 
 Please make 1-2 slides with your answer to Professor Xavier, that explains to him what you found. Please also reflect on either one finding you found interested and/or one that you would like to discuss with the rest of us. 
 
