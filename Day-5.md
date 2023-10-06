@@ -1,3 +1,5 @@
+# Ancient pathogens
+
 #### Introduction
 ​
 In this tutorial we will analyse ancient plague DNA.
