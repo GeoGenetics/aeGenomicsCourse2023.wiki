@@ -40,7 +40,7 @@ Simply click on the respective day to access its content:
 - [Day 5](Day-5)
   - [Ancient pathogens](Day-5#ancient-pathogens)
 - Day 6
-  - [Lab tour](Day-5#lab-tour)
-  - [Group evaluations of group github repos](Day-5#G)
+  - [Lab tour](Day-6#lab-tour)
+  - [Group evaluations of group github repos](Day-6#G)
 
 
