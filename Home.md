@@ -39,4 +39,6 @@ Simply click on the respective day to access its content:
   - [Session 6](Day-4#session-6)
 - [Day 5](Day-5)
   - [Ancient pathogens](Day-5#ancient-pathogens)
-- Day 4
+- Day 6
+  - [Ancient pathogens](Day-5#ancient-pathogens)
+
