@@ -41,4 +41,6 @@ Simply click on the respective day to access its content:
   - [Ancient pathogens](Day-5#ancient-pathogens)
 - Day 6
   - [Lab tour](Day-5#lab-tour)
+  - [Group evaluations of group github repos](Day-5#G)
+
 
