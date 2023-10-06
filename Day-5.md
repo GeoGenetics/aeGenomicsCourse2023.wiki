@@ -1,55 +1,123 @@
-# Day3 ‐ 7. Phylogenetic placement and Pathphynder analysis
-We will learn how to run the tool pathPhynder and find the best path for ancient sheep reads within the modern phylogeny.
-## create VCF with snp-sites from multiple sequence alignment (MSA) file
-snp-sites -v -c -o Aln_mafft_taxa_references.vcf Aln_mafft_taxa_references.fa
-## make sure package stringr is installed
-open R
-library(stringr)
-## if not install it:
-install.packages("stringr")
-quit()
-## fix vcf file
-Rscript /path_to_Rscript/fix_vcf.R Aln_mafft_taxa_references.vcf Aln_mafft_taxa_references_output.vcf
-## fix consensus naming problem in vcf file (replace 1’s with “consensus”)
-awk '{ if ($1 == "1") $1="consensus";}1' Aln_mafft_taxa_references_output.vcf | sed 's/ /\t/g' > Aln_mafft_taxa_references_fixed_output.vcf
-## Create consensus for MSA.fa and index it
-python /path_To_Script/get_consensus.txt Aln_mafft_taxa_references.fa Cons_Aln_mafft_taxa_references.fa
-bwa index Cons_Aln_mafft_taxa_references.fa
-## Create directory in pathPhynder_analysis folder
-mkdir map_to_cons
-## bwa mapping of Ovis reads to consensus: conda activate day1
-bwa aln -l 1024 -n 0.001 -t 5 /path_to_folder/Consensus_Mafft_All_references.fa /path_to_folder/library.fq
-| bwa samse /path_to_folder/Consensus_Mafft_All_references.fa  - /path_to_folder/library.fq
-| samtools view -F 4 -q 25 -@ 5 -uS - | samtools sort -@ 5 -o library.sort.bam
-## Count number of mapped reads
-samtools view -c file.bam
-# 8. Run pathPhynder
-## Install pathPhynder
-git clone https://github.com/ruidlpm/pathPhynder.git
-## make a new .bash_profile
-touch ~/.bash_profile
-vi ~/.bash_profile
-## ADD manually these lines, using the path where pahPhynder is installed:
-"# .bash_profile
-alias pathPhynder="Rscript /path_to_pathPhynder_folder/pathPhynder.R" "
-## save file
-Esc 
-:wq
-## source it
-source ~/.bash_profile
-## test it
-pathPhynder -h
-## Create directory in pathPhynder_analysis folder
-mkdir pathphynder_results
-## Assign informative SNPs to tree branches: use condo activate day2
-phynder -B -o /path_to_folder/branches.snp /path_to_folder/Mafft_All_BEAST4.nwk /path_to_folder/Mafft_All_references_fixed_consensus.vcf
-## Use conda activate r
-## Install samtools
-mamba install -c bioconda samtools
-## Prepare data - this will output a bed file for calling variants and tables for phylogenetic placement
-pathPhynder -s prepare -i /path_to_folder/Mafft_All_BEAST4.nwk -p taxa_pathphynder_tree -f /path_to_folder/branches.snp -r /path_to_folder/Consensus_Mafft_All_references.fa
-## PathPhynder command1: ### only transversions
-pathPhynder -s all -t 100 -m transversions -i /path_to_folder/Mafft_All_BEAST4.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
-## PathPhynder command2: ###transitions and transvertions
-pathPhynder -s all -t 100 -i /path_to_folder/Mafft_All_BEAST4.nwk -p /path_to_folder/taxa_pathphynder_tree -l /path_to_folder/bamlist.txt -r /path_to_folder/Consensus_Mafft_All_references.fa
-## Visualise pdf files with the results: download them.
+#### Introduction
+​
+In this tutorial we will analyse ancient plague DNA.
+​
+#### Set up
+​
+We will map our putative ancient plague sequencing reads against the reference genomes of three different species of Yersinia
+​
+- *Yersinia pestis*, the causative agent of plague (`GCF000009065.1`)
+- *Yersinia pseudotuberculosis*, the closest relative species of *Y pestis* and a rare, usually mild food-borne pathogen (`GCF_000834295.1`)
+- *Yersinia intermedia*, a more distantly related species commonly found in the environment (`GCF_009730055.1`)
+​
+first, some environment and program set up
+​
+```
+conda activate mapping
+mamba install bedtools
+mkdir pathogens
+cd pathogens
+ln -s ~/course/data/day5/* .
+```
+​
+We will use `bowtie2` to map our sequencing reads to these reference genomes. To do so we first need to build an index for each reference
+​
+```
+bowtie2-build GCF_000009065.1_ASM906v1_genomic.fna GCF_000009065.1_ASM906v1
+bowtie2-build GCF_000834295.1_ASM83429v1_genomic.fna GCF_000834295.1_ASM83429v1
+bowtie2-build GCF_009730055.1_ASM973005v1_genomic.fna GCF_009730055.1_ASM973005v1
+```
+​
+#### Read mapping
+​
+We're now ready to map our reads. The following command will map reads using `bowtie2` in `end-to-end` mode, and stream the output into `samtools` to convert into a sorted BAM file.
+​
+```
+bowtie2 -x GCF_000009065.1_ASM906v1 -p 4 --end-to-end -U RISE505.fq.gz | samtools view -bh | samtools sort - > RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam
+```
+​
+We can get a quick summary on the resulting coverage using
+​
+```
+samtools coverage RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam
+```
+​
+- What is the average coverage we obtained on the main chromosome?
+​
+​
+Importantly, the coverage on this output will be overestimated, as we expect some proportion of the mapped reads to be PCR duplicates originating from the same DNA molecule. For downstream analyses, we first have to flag or remove those duplicate reads, e.g. using
+​
+```
+samtools rmdup -s RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam  RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam
+```
+​
+- What fraction of the mapped reads were duplicates?
+​
+We can use the resulting file to check the new coverage
+​
+```
+samtools coverage RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam
+```
+​
+- How much was the coverage reduced? 
+​
+​
+We can also examine the coverage across the reference genome using a simple graphical view
+​
+```
+samtools coverage -m RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam
+```
+​
+- Does the coverage look even across all contigs?
+​
+​
+Let's map the reads to the other two reference genomes, combining converting, sorting and duplicate removal into a single command
+​
+```
+bowtie2 -x GCF_000834295.1_ASM83429v1 -p 4 --end-to-end -U RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam
+bowtie2 -x GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam
+```
+​
+#### Damage estimates
+​
+To authenticate our data we need to examine whether the mapped reads show fragment lengths and post-mortem damage patterns typical of ancient DNA. We use `mapDamage2` to compute and visualise those patterns
+​
+ ```
+ mapDamage -i RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam -r GCF_000009065.1_ASM906v1_genomic.fna --no-stats -d RISE505.GCF_000009065.1_ASM906v1
+ mapDamage -i RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam -r GCF_000834295.1_ASM83429v1_genomic.fna --no-stats -d RISE505.GCF_000834295.1_ASM83429v1
+ mapDamage -i RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam -r GCF_009730055.1_ASM973005v1_genomic.fna --no-stats -d RISE505.GCF_009730055.1_ASM973005v1
+```
+​
+- Are the damage patterns consistent with ancient Yersinia DNA?
+​
+​
+#### Detailed coverage statistics
+​
+The `BEDTools` suite is a very useful toolkit for obtaining more detailed coverage statistics that can be used in downstream analyses. First, we will use the `genomecov` tool to compute histograms for the number of bases covered at a certain coverage for all contigs in the assembly, as well as genome-wide. We will apply a mapping quality filter (MQ >= 20) to restrict our analyses to reads mapped with high confidence
+​
+```
+samtools view -q20 -bh RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.genomecov.tsv
+samtools view -q20 -bh RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.genomecov.tsv
+samtools view -q20 -bh RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.genomecov.tsv
+```
+​
+We can stratify these statistics further by genomic features (such as genes) provided in a `gff` file. Let's download the genomic annotations for the *Yersinia pestis* CO92 reference genome in `gff` format
+​
+```
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/065/GCF_000009065.1_ASM906v1/GCF_000009065.1_ASM906v1_genomic.gff.gz
+gunzip GCF_000009065.1_ASM906v1_genomic.gff.gz
+```
+​
+We compute coverage histograms for all features in the `gff` file using
+​
+```
+samtools view -q20 -bh RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | bedtools coverage -a GCF_000009065.1_ASM906v1_genomic.gff -b stdin -hist > RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.genes.coverage.tsv
+```
+​
+Now we have all primary results in place for further analysis and visualisation using `R`. We activate the `R` environment 
+​
+```
+conda activate r
+```
+​
+An `R` script with some follow up analyses is provided in the file `pathogens.R`. You can open this file in VS Code Studio, and use an interactive `R` terminal to work through the commands
